@@ -1,0 +1,21 @@
+#!/bin/bash
+
+export PATH=/home/bbbs:/home/bbbs/bin:$PATH
+cd /home/bbbs
+
+bbbs bogus w
+if compgen -G "/home/bbbs/fido/bad/*.pkt" > /dev/null; then
+    bcfg4 bad
+    bbbs bogus b
+fi
+
+if compgen -G "/home/bbbs/fido/inbound/*.[Tt][Ii][Cc]" > /dev/null; then
+    bcfg4 bad
+    bbbs btick
+    bbbs bfileidx
+fi
+
+touch work/rescan.1
+
+pkt_mover.py
+pkt_indexer.py --folder fido/reporter --db fido/pkt_index.db --delete
